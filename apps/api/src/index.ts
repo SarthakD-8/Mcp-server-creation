@@ -1,6 +1,11 @@
-
 import { Hono } from "hono";
 import { cors } from "hono/cors";
+
+import expenses from "./routes/expenses.routes";
+import income from "./routes/income.routes";
+import categories from "./routes/categories.routes";
+import budgets from "./routes/budgets.routes";
+import reports from "./routes/reports.routes";
 
 export interface Env {
   DB: D1Database;
@@ -12,8 +17,18 @@ app.use(
   "/api/*",
   cors({
     origin: ["http://localhost:5173"],
-    allowMethods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
-    allowHeaders: ["Content-Type", "Authorization"],
+    allowMethods: [
+      "GET",
+      "POST",
+      "PUT",
+      "PATCH",
+      "DELETE",
+      "OPTIONS",
+    ],
+    allowHeaders: [
+      "Content-Type",
+      "Authorization",
+    ],
   }),
 );
 
@@ -27,13 +42,15 @@ app.get("/", (c) => {
 
 app.get("/api/health", (c) => {
   return c.json({
-    status: "healthy",
-    service: "api",
-    timestamp: new Date().toISOString(),
+    success: true,
+    data: {
+      status: "healthy",
+      service: "api",
+      timestamp: new Date().toISOString(),
+    },
   });
 });
 
-// Verify actual D1 connectivity
 app.get("/api/health/db", async (c) => {
   try {
     const result = await c.env.DB
@@ -45,19 +62,62 @@ app.get("/api/health/db", async (c) => {
     }
 
     return c.json({
-      status: "healthy",
-      database: "connected",
-      provider: "Cloudflare D1",
+      success: true,
+      data: {
+        status: "healthy",
+        database: "connected",
+        provider: "Cloudflare D1",
+      },
     });
-  } catch {
+  } catch (error) {
+    console.error("Database health check failed:", error);
+
     return c.json(
       {
-        status: "unhealthy",
-        database: "unavailable",
+        success: false,
+        error: {
+          code: "DATABASE_UNAVAILABLE",
+          message: "Unable to connect to the database.",
+        },
       },
       503,
     );
   }
+});
+
+// Financial CRUD routes
+app.route("/api/expenses", expenses);
+app.route("/api/income", income);
+app.route("/api/categories", categories);
+app.route("/api/budgets", budgets);
+app.route("/api/reports", reports);
+
+app.notFound((c) => {
+  return c.json(
+    {
+      success: false,
+      error: {
+        code: "NOT_FOUND",
+        message: "API endpoint not found.",
+      },
+    },
+    404,
+  );
+});
+
+app.onError((error, c) => {
+  console.error("Unhandled API error:", error);
+
+  return c.json(
+    {
+      success: false,
+      error: {
+        code: "INTERNAL_ERROR",
+        message: "An unexpected server error occurred.",
+      },
+    },
+    500,
+  );
 });
 
 export default app;
