@@ -1,12 +1,21 @@
+
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "expense-intelligence-mcp",
+  "name": "expense-intelligence-api",
   "main": "src/index.ts",
   "compatibility_date": "2026-12-08",
   "compatibility_flags": [
-    "nodejs_compat"
-  ],
+      "nodejs_compat"
+    ],
   "observability": {
     "enabled": true
-  }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "expense-intelligence-db",
+      "database_id": "d82d8685-ecda-4661-9f37-7c2cb1e79357",
+      "migrations_dir": "../../database/migrations"
+    }
+  ]
 }

@@ -33,4 +33,31 @@ app.get("/api/health", (c) => {
   });
 });
 
+// Verify actual D1 connectivity
+app.get("/api/health/db", async (c) => {
+  try {
+    const result = await c.env.DB
+      .prepare("SELECT 1 AS ok")
+      .first<{ ok: number }>();
+
+    if (result?.ok !== 1) {
+      throw new Error("Database connectivity check failed");
+    }
+
+    return c.json({
+      status: "healthy",
+      database: "connected",
+      provider: "Cloudflare D1",
+    });
+  } catch {
+    return c.json(
+      {
+        status: "unhealthy",
+        database: "unavailable",
+      },
+      503,
+    );
+  }
+});
+
 export default app;
