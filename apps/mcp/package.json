@@ -1,10 +1,11 @@
+
 {
   "name": "@expense/mcp",
   "version": "1.0.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "wrangler dev",
+    "dev": "wrangler dev --port 8788",
     "build": "tsc --noEmit",
     "deploy": "wrangler deploy"
   },
