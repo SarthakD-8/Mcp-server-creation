@@ -192,3 +192,154 @@ a {
 #root {
   min-height: 100vh;
 }
+
+
+
+/* =========================================
+   MONETA — GLOBAL BEIGE / ESPRESSO TOKENS
+========================================= */
+
+:root {
+  color-scheme: dark;
+
+  --moneta-beige: #FFDBBB;
+  --moneta-taupe: #CCBEB1;
+  --moneta-mocha: #997E67;
+  --moneta-espresso: #664930;
+
+  /* Default dark theme */
+  --background: #211811;
+  --foreground: #FFDBBB;
+
+  --card: #302318;
+  --card-foreground: #FFDBBB;
+
+  --popover: #302318;
+  --popover-foreground: #FFDBBB;
+
+  --primary: #997E67;
+  --primary-foreground: #fff8f1;
+
+  --secondary: #3b2b20;
+  --secondary-foreground: #FFDBBB;
+
+  --muted: #3b2b20;
+  --muted-foreground: #CCBEB1;
+
+  --accent: #664930;
+  --accent-foreground: #FFDBBB;
+
+  --destructive: #d87979;
+
+  --border: rgba(204, 190, 177, 0.17);
+  --input: rgba(204, 190, 177, 0.2);
+  --ring: #997E67;
+
+  --chart-1: #FFDBBB;
+  --chart-2: #CCBEB1;
+  --chart-3: #997E67;
+  --chart-4: #664930;
+  --chart-5: #b69a81;
+
+  --sidebar: #1c140f;
+  --sidebar-foreground: #FFDBBB;
+  --sidebar-primary: #997E67;
+  --sidebar-primary-foreground: #fff8f1;
+  --sidebar-accent: #302318;
+  --sidebar-accent-foreground: #FFDBBB;
+  --sidebar-border: rgba(204, 190, 177, 0.14);
+  --sidebar-ring: #997E67;
+
+  /* Existing application tokens */
+  --surface: #302318;
+  --surface-raised: #3b2b20;
+  --text: #FFDBBB;
+  --green: #997E67;
+  --muted: #CCBEB1;
+
+  /* Glass system */
+  --glass-bg: rgba(48, 35, 24, 0.94);
+  --glass-bg-strong: rgba(59, 43, 32, 0.98);
+  --glass-border: rgba(204, 190, 177, 0.17);
+  --glass-highlight: rgba(255, 219, 187, 0.045);
+  --glass-shadow: 0 18px 48px rgba(0, 0, 0, 0.22);
+}
+
+/* Light theme */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --background: #FFDBBB;
+  --foreground: #664930;
+
+  --card: #fff4e9;
+  --card-foreground: #664930;
+
+  --popover: #fff8f1;
+  --popover-foreground: #664930;
+
+  --primary: #664930;
+  --primary-foreground: #fff8f1;
+
+  --secondary: #CCBEB1;
+  --secondary-foreground: #664930;
+
+  --muted: #f0e2d5;
+  --muted-foreground: #806c59;
+
+  --accent: #997E67;
+  --accent-foreground: #fff8f1;
+
+  --destructive: #b84d55;
+
+  --border: rgba(102, 73, 48, 0.19);
+  --input: rgba(102, 73, 48, 0.22);
+  --ring: #997E67;
+
+  --chart-1: #664930;
+  --chart-2: #997E67;
+  --chart-3: #CCBEB1;
+  --chart-4: #a27b59;
+  --chart-5: #d1a887;
+
+  --sidebar: #f7e6d7;
+  --sidebar-foreground: #664930;
+  --sidebar-primary: #664930;
+  --sidebar-primary-foreground: #fff8f1;
+  --sidebar-accent: #ead4c1;
+  --sidebar-accent-foreground: #664930;
+  --sidebar-border: rgba(102, 73, 48, 0.14);
+  --sidebar-ring: #997E67;
+
+  --surface: #fff4e9;
+  --surface-raised: #fff8f1;
+  --text: #664930;
+  --green: #664930;
+  --muted: #806c59;
+
+  --glass-bg: rgba(255, 248, 241, 0.88);
+  --glass-bg-strong: rgba(255, 248, 241, 0.97);
+  --glass-border: rgba(102, 73, 48, 0.15);
+  --glass-highlight: rgba(255, 255, 255, 0.65);
+  --glass-shadow: 0 14px 38px rgba(102, 73, 48, 0.09);
+}
+
+/* Global foundation */
+html,
+body {
+  min-height: 100%;
+  background: var(--background);
+  color: var(--foreground);
+  transition:
+    background-color 240ms ease,
+    color 240ms ease;
+}
+
+body {
+  color: var(--foreground);
+}
+
+::selection {
+  color: #fff8f1;
+  background: #997E67;
+}

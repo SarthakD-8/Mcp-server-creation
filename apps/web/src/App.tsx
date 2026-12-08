@@ -1,4 +1,5 @@
 
+import { useEffect, useState } from "react";
 import { BrowserRouter, Navigate, NavLink, Route, Routes } from "react-router-dom";
 import {
   LayoutDashboard,
@@ -8,6 +9,8 @@ import {
   PiggyBank,
   Settings,
   Sparkles,
+  Sun,
+  Moon,
 } from "lucide-react";
 import Dashboard from "./pages/Dashboard";
 import Expenses from "./pages/Expenses";
@@ -18,6 +21,8 @@ import SettingsPage from "./pages/Settings";
 import SQLLab from "./pages/SQLLab";
 import "./App.css";
 
+type Theme = "light" | "dark";
+
 const navigation = [
   { to: "/dashboard", label: "Overview", icon: LayoutDashboard },
   { to: "/expenses", label: "Expenses", icon: Receipt },
@@ -27,6 +32,34 @@ const navigation = [
 ];
 
 function AppLayout() {
+  const [theme, setTheme] = useState<Theme>(() => {
+    try {
+      return localStorage.getItem("moneta-theme") === "light"
+        ? "light"
+        : "dark";
+    } catch {
+      return "dark";
+    }
+  });
+
+  useEffect(() => {
+    const root = document.documentElement;
+
+    root.dataset.theme = theme;
+    root.classList.toggle("dark", theme === "dark");
+    root.style.colorScheme = theme;
+
+    try {
+      localStorage.setItem("moneta-theme", theme);
+    } catch {
+      // The theme still works for this session if storage is unavailable.
+    }
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((current) => current === "dark" ? "light" : "dark");
+  };
+
   return (
     <div className="app-shell">
       <aside className="sidebar">
@@ -62,10 +95,12 @@ function AppLayout() {
             <Sparkles size={18} />
             <span>Financial Assistant</span>
           </NavLink>
+
           <NavLink to="/settings" className="nav-link">
             <Settings size={18} />
             <span>Settings</span>
           </NavLink>
+
           <div className="sidebar-footer">
             <span className="avatar">M</span>
             <span>
@@ -79,12 +114,36 @@ function AppLayout() {
       <main className="app-main">
         <header className="topbar">
           <div className="mobile-brand">
-            <span className="brand-mark"><Wallet size={18} /></span>
+            <span className="brand-mark">
+              <Wallet size={18} />
+            </span>
             <strong>Moneta</strong>
           </div>
-          <div className="topbar-status">
-            <span className="status-dot" />
-            Personal workspace
+
+          <div className="topbar-actions">
+            <button
+              type="button"
+              className="theme-toggle"
+              onClick={toggleTheme}
+              aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+              title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+            >
+              <span className="theme-toggle-icon">
+                {theme === "dark" ? (
+                  <Sun size={17} />
+                ) : (
+                  <Moon size={17} />
+                )}
+              </span>
+              <span className="theme-toggle-label">
+                {theme === "dark" ? "Light mode" : "Dark mode"}
+              </span>
+            </button>
+
+            <div className="topbar-status">
+              <span className="status-dot" />
+              Personal workspace
+            </div>
           </div>
         </header>
 
