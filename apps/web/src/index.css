@@ -343,3 +343,774 @@ body {
   color: #fff8f1;
   background: #997E67;
 }
+
+
+
+/* =========================================
+   MONETA — OVERVIEW DASHBOARD THEME
+========================================= */
+
+/* Light mode: warm ivory, subtle beige and mocha */
+:root[data-theme="light"] {
+  --overview-bg: #F5EDE4;
+  --overview-card: #FFF9F2;
+  --overview-card-raised: #FFFFFF;
+  --overview-card-border: rgba(102, 73, 48, 0.13);
+  --overview-card-shadow: 0 8px 28px rgba(102, 73, 48, 0.065);
+  --overview-heading: #664930;
+  --overview-text: #806C59;
+  --overview-muted: #A18C78;
+  --overview-accent: #997E67;
+  --overview-accent-soft: #F0E2D5;
+  --overview-track: #E9DCCF;
+  --overview-income: #664930;
+  --overview-expense: #997E67;
+  --overview-tooltip: #FFF9F2;
+  --overview-tooltip-border: rgba(102, 73, 48, 0.16);
+}
+
+/* Dark mode: deep espresso and layered brown */
+:root[data-theme="dark"] {
+  --overview-bg: #19130F;
+  --overview-card: #261C15;
+  --overview-card-raised: #302318;
+  --overview-card-border: rgba(204, 190, 177, 0.13);
+  --overview-card-shadow: 0 12px 34px rgba(0, 0, 0, 0.19);
+  --overview-heading: #FFDBBB;
+  --overview-text: #CCBEB1;
+  --overview-muted: #A18D7A;
+  --overview-accent: #CCBEB1;
+  --overview-accent-soft: #3B2B20;
+  --overview-track: #443326;
+  --overview-income: #FFDBBB;
+  --overview-expense: #997E67;
+  --overview-tooltip: #302318;
+  --overview-tooltip-border: rgba(204, 190, 177, 0.2);
+}
+
+/* Dashboard canvas */
+.dashboard-content {
+  min-height: 100%;
+  padding: 30px;
+  background:
+    radial-gradient(
+      ellipse at 8% 0%,
+      color-mix(in srgb, var(--overview-accent) 10%, transparent),
+      transparent 42%
+    ),
+    var(--overview-bg);
+  color: var(--overview-heading);
+  transition: background 240ms ease, color 240ms ease;
+}
+
+/* Dashboard heading */
+.dashboard-heading h1 {
+  color: var(--overview-heading);
+  letter-spacing: -0.045em;
+  font-weight: 650;
+}
+
+.dashboard-heading .eyebrow {
+  color: var(--overview-accent);
+  letter-spacing: 0.13em;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.dashboard-heading .page-description {
+  color: var(--overview-text);
+}
+
+/* Date chip and refresh */
+.dashboard-content .date-chip,
+.dashboard-content .icon-button {
+  background: var(--overview-card);
+  color: var(--overview-heading);
+  border: 1px solid var(--overview-card-border);
+  box-shadow: var(--overview-card-shadow);
+  transition: all 200ms ease;
+}
+
+.dashboard-content .icon-button:hover {
+  background: var(--overview-accent-soft);
+  border-color: var(--overview-accent);
+  transform: translateY(-2px);
+}
+
+/* Summary and content cards */
+.dashboard-content .finance-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--overview-card-border);
+  border-radius: 19px;
+  background:
+    linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--overview-card) 97%, white),
+      var(--overview-card)
+    );
+  color: var(--overview-heading);
+  box-shadow: var(--overview-card-shadow);
+  transition:
+    background 240ms ease,
+    border-color 240ms ease,
+    box-shadow 240ms ease,
+    transform 220ms ease;
+}
+
+.dashboard-content .finance-card:hover {
+  border-color: color-mix(
+    in srgb,
+    var(--overview-accent) 38%,
+    var(--overview-card-border)
+  );
+  box-shadow: 0 14px 36px color-mix(
+    in srgb,
+    var(--overview-heading) 8%,
+    transparent
+  );
+}
+
+.dashboard-content .metric-card {
+  min-height: 142px;
+  padding: 22px;
+}
+
+.dashboard-content .metric-label {
+  color: var(--overview-text);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.dashboard-content .metric-value {
+  margin: 17px 0 5px;
+  color: var(--overview-heading);
+  font-size: clamp(25px, 2vw, 31px);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+}
+
+.dashboard-content .metric-detail {
+  color: var(--overview-muted);
+  font-size: 11px;
+}
+
+/* Remove the old green / blue / red / violet icon styling */
+.dashboard-content .metric-icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid var(--overview-card-border);
+  border-radius: 12px;
+  background: var(--overview-accent-soft);
+  color: var(--overview-accent);
+}
+
+.dashboard-content .metric-icon.green,
+.dashboard-content .metric-icon.blue,
+.dashboard-content .metric-icon.red,
+.dashboard-content .metric-icon.violet {
+  background: var(--overview-accent-soft);
+  color: var(--overview-accent);
+}
+
+/* Cash flow and spending panels */
+.dashboard-content .chart-card,
+.dashboard-content .category-card,
+.dashboard-content .budget-card,
+.dashboard-content .transactions-card {
+  padding: 23px;
+}
+
+.dashboard-content .section-heading h2 {
+  color: var(--overview-heading);
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.dashboard-content .section-heading p {
+  color: var(--overview-text);
+  font-size: 11px;
+}
+
+.dashboard-content .subtle-label {
+  color: var(--overview-muted);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+}
+
+.dashboard-content .muted-icon {
+  color: var(--overview-muted);
+}
+
+/* Chart legend */
+.dashboard-content .chart-legend {
+  color: var(--overview-text);
+}
+
+.dashboard-content .income-dot {
+  background: var(--overview-income);
+}
+
+.dashboard-content .expense-dot {
+  background: var(--overview-expense);
+}
+
+/* Spending total */
+.dashboard-content .category-total {
+  border: 1px solid var(--overview-card-border);
+  border-radius: 13px;
+  background: var(--overview-accent-soft);
+}
+
+.dashboard-content .category-total span {
+  color: var(--overview-text);
+}
+
+.dashboard-content .category-total strong {
+  color: var(--overview-heading);
+  font-size: 23px;
+}
+
+/* Category and budget progress */
+.dashboard-content .progress-track {
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--overview-track);
+}
+
+.dashboard-content .progress-fill {
+  border-radius: 999px;
+  background: var(--overview-accent);
+  transition: width 550ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dashboard-content .category-dot {
+  background: var(--overview-accent);
+}
+
+.dashboard-content .category-0,
+.dashboard-content .category-1,
+.dashboard-content .category-2,
+.dashboard-content .category-3,
+.dashboard-content .category-4,
+.dashboard-content .category-fill-0,
+.dashboard-content .category-fill-1,
+.dashboard-content .category-fill-2,
+.dashboard-content .category-fill-3,
+.dashboard-content .category-fill-4 {
+  background: var(--overview-accent);
+}
+
+.dashboard-content .category-fill-1 {
+  opacity: 0.82;
+}
+
+.dashboard-content .category-fill-2 {
+  opacity: 0.68;
+}
+
+.dashboard-content .category-fill-3 {
+  opacity: 0.54;
+}
+
+.dashboard-content .category-fill-4 {
+  opacity: 0.4;
+}
+
+.dashboard-content .category-name,
+.dashboard-content .category-line strong,
+.dashboard-content .budget-line,
+.dashboard-content .budget-line strong {
+  color: var(--overview-heading);
+}
+
+.dashboard-content .budget-meta {
+  color: var(--overview-muted);
+}
+
+.dashboard-content .budget-healthy,
+.dashboard-content .budget-warning,
+.dashboard-content .budget-exceeded {
+  background: var(--overview-accent);
+}
+
+/* Transactions */
+.dashboard-content .transaction-item {
+  border-bottom: 1px solid var(--overview-card-border);
+}
+
+.dashboard-content .transaction-icon {
+  background: var(--overview-accent-soft);
+  color: var(--overview-accent);
+}
+
+.dashboard-content .transaction-info strong,
+.dashboard-content .transaction-amount strong {
+  color: var(--overview-heading);
+}
+
+.dashboard-content .transaction-info span,
+.dashboard-content .transaction-amount span {
+  color: var(--overview-muted);
+}
+
+/* Empty states */
+.dashboard-content .empty-state {
+  color: var(--overview-text);
+}
+
+.dashboard-content .empty-state > svg {
+  color: var(--overview-accent);
+}
+
+.dashboard-content .empty-state p {
+  color: var(--overview-heading);
+}
+
+.dashboard-content .empty-state span {
+  color: var(--overview-muted);
+}
+
+/* Loading and error panels */
+.dashboard-content .loading-panel,
+.dashboard-content .error-panel {
+  border: 1px solid var(--overview-card-border);
+  border-radius: 18px;
+  background: var(--overview-card);
+  color: var(--overview-heading);
+  box-shadow: var(--overview-card-shadow);
+}
+
+.dashboard-content .loading-panel p,
+.dashboard-content .error-panel p {
+  color: var(--overview-text);
+}
+
+/* Consistent responsive layout */
+@media (max-width: 900px) {
+  .dashboard-content {
+    padding: 22px;
+  }
+}
+
+@media (max-width: 640px) {
+  .dashboard-content {
+    padding: 17px 14px 28px;
+  }
+
+  .dashboard-content .metric-card,
+  .dashboard-content .chart-card,
+  .dashboard-content .category-card,
+  .dashboard-content .budget-card,
+  .dashboard-content .transactions-card {
+    padding: 17px;
+    border-radius: 16px;
+  }
+
+  .dashboard-content .metric-card {
+    min-height: 125px;
+  }
+
+  .dashboard-heading {
+    gap: 16px;
+  }
+
+  .dashboard-content .section-heading {
+    gap: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-content *,
+  .dashboard-content *::before,
+  .dashboard-content *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+
+
+/* =========================================
+   MONETA — SHARED DESIGN SYSTEM
+   Applies across all application pages
+========================================= */
+
+/* LIGHT THEME */
+:root[data-theme="light"] {
+  --background: #F5EDE4;
+  --foreground: #664930;
+
+  --card: #FFF9F2;
+  --card-foreground: #664930;
+
+  --popover: #FFFCF8;
+  --popover-foreground: #664930;
+
+  --primary: #664930;
+  --primary-foreground: #FFF9F2;
+
+  --secondary: #EFE2D5;
+  --secondary-foreground: #664930;
+
+  --muted: #F0E5D9;
+  --muted-foreground: #806C59;
+
+  --accent: #997E67;
+  --accent-foreground: #FFF9F2;
+
+  --border: rgba(102, 73, 48, 0.14);
+  --input: rgba(102, 73, 48, 0.18);
+  --ring: #997E67;
+
+  --surface: #FFF9F2;
+  --surface-raised: #FFFFFF;
+  --text: #664930;
+
+  --glass-bg: rgba(255, 249, 242, 0.88);
+  --glass-bg-strong: rgba(255, 252, 248, 0.97);
+  --glass-border: rgba(102, 73, 48, 0.13);
+  --glass-highlight: rgba(255, 255, 255, 0.7);
+  --glass-shadow: 0 10px 30px rgba(102, 73, 48, 0.065);
+
+  --app-page-bg: #F5EDE4;
+  --app-card-bg: #FFF9F2;
+  --app-card-raised: #FFFFFF;
+  --app-text: #664930;
+  --app-text-secondary: #806C59;
+  --app-text-muted: #A18C78;
+  --app-accent: #997E67;
+  --app-accent-soft: #F0E2D5;
+  --app-border: rgba(102, 73, 48, 0.14);
+  --app-shadow: 0 10px 30px rgba(102, 73, 48, 0.065);
+}
+
+/* DARK THEME */
+:root[data-theme="dark"] {
+  --background: #19130F;
+  --foreground: #FFDBBB;
+
+  --card: #261C15;
+  --card-foreground: #FFDBBB;
+
+  --popover: #302318;
+  --popover-foreground: #FFDBBB;
+
+  --primary: #CCBEB1;
+  --primary-foreground: #211811;
+
+  --secondary: #3B2B20;
+  --secondary-foreground: #FFDBBB;
+
+  --muted: #302318;
+  --muted-foreground: #CCBEB1;
+
+  --accent: #997E67;
+  --accent-foreground: #FFDBBB;
+
+  --border: rgba(204, 190, 177, 0.14);
+  --input: rgba(204, 190, 177, 0.2);
+  --ring: #997E67;
+
+  --surface: #261C15;
+  --surface-raised: #302318;
+  --text: #FFDBBB;
+
+  --glass-bg: rgba(38, 28, 21, 0.9);
+  --glass-bg-strong: rgba(48, 35, 24, 0.97);
+  --glass-border: rgba(204, 190, 177, 0.14);
+  --glass-highlight: rgba(255, 219, 187, 0.04);
+  --glass-shadow: 0 12px 34px rgba(0, 0, 0, 0.2);
+
+  --app-page-bg: #19130F;
+  --app-card-bg: #261C15;
+  --app-card-raised: #302318;
+  --app-text: #FFDBBB;
+  --app-text-secondary: #CCBEB1;
+  --app-text-muted: #A18D7A;
+  --app-accent: #CCBEB1;
+  --app-accent-soft: #3B2B20;
+  --app-border: rgba(204, 190, 177, 0.14);
+  --app-shadow: 0 12px 34px rgba(0, 0, 0, 0.2);
+}
+
+/* GLOBAL FOUNDATION */
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  background: var(--app-page-bg);
+  color: var(--app-text);
+  transition:
+    background 240ms ease,
+    color 240ms ease;
+  font-variant-numeric: tabular-nums;
+}
+
+.app-main,
+.page-container {
+  background: var(--app-page-bg);
+  color: var(--app-text);
+  transition:
+    background 240ms ease,
+    color 240ms ease;
+}
+
+/* ALL PAGE HEADINGS */
+.feature-page {
+  color: var(--app-text);
+}
+
+.feature-heading h1 {
+  color: var(--app-text);
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+}
+
+.feature-heading p {
+  color: var(--app-text-secondary);
+}
+
+.page-kicker {
+  color: var(--app-accent);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+}
+
+/* SHARED CARDS */
+.glass-panel,
+.feature-stat {
+  border: 1px solid var(--app-border);
+  border-radius: 18px;
+  background: var(--app-card-bg);
+  color: var(--app-text);
+  box-shadow: var(--app-shadow);
+  transition:
+    background 240ms ease,
+    border-color 240ms ease,
+    box-shadow 240ms ease,
+    transform 200ms ease;
+}
+
+.glass-panel:hover,
+.feature-stat:hover {
+  border-color: color-mix(
+    in srgb,
+    var(--app-accent) 35%,
+    var(--app-border)
+  );
+}
+
+/* CONSISTENT FINANCIAL NUMBERS */
+.feature-stat > strong,
+.feature-stat strong,
+.stat-value,
+.summary-value,
+.report-stat-value {
+  color: var(--app-text);
+  font-size: clamp(23px, 2vw, 29px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.stat-caption,
+.feature-stat .stat-caption {
+  color: var(--app-text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.feature-stat small {
+  color: var(--app-text-muted);
+  font-size: 11px;
+}
+
+/* CONSISTENT ICON CONTAINERS */
+.stat-icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid var(--app-border);
+  border-radius: 12px;
+  background: var(--app-accent-soft);
+  color: var(--app-accent);
+}
+
+/* Remove unrelated icon colours across financial summary cards */
+.stat-icon.red,
+.stat-icon.blue,
+.stat-icon.green,
+.stat-icon.violet {
+  background: var(--app-accent-soft);
+  color: var(--app-accent);
+}
+
+/* TABLES AND RECORD PANELS */
+.records-panel {
+  overflow: hidden;
+  border: 1px solid var(--app-border);
+  border-radius: 18px;
+  background: var(--app-card-bg);
+  color: var(--app-text);
+}
+
+.records-toolbar h2,
+.records-toolbar strong {
+  color: var(--app-text);
+}
+
+.records-toolbar p {
+  color: var(--app-text-secondary);
+}
+
+.expense-record,
+.income-record,
+.transaction-item {
+  border-color: var(--app-border);
+  transition: background 180ms ease;
+}
+
+.expense-record:hover,
+.income-record:hover {
+  background: var(--app-accent-soft);
+}
+
+.record-main strong,
+.record-amount,
+.record-payment {
+  color: var(--app-text);
+}
+
+.record-main span,
+.record-date {
+  color: var(--app-text-secondary);
+}
+
+/* SEARCH, INPUTS AND SELECTS */
+.feature-page input,
+.feature-page select,
+.feature-page textarea,
+.glass-form input,
+.glass-form select,
+.glass-form textarea {
+  border-color: var(--app-border);
+  background: var(--app-card-raised);
+  color: var(--app-text);
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    background 180ms ease;
+}
+
+.feature-page input::placeholder,
+.feature-page textarea::placeholder {
+  color: var(--app-text-muted);
+}
+
+.feature-page input:focus,
+.feature-page select:focus,
+.feature-page textarea:focus {
+  border-color: var(--app-accent);
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(
+    in srgb,
+    var(--app-accent) 16%,
+    transparent
+  );
+}
+
+/* BUTTONS */
+.glass-primary-button {
+  background: var(--app-text);
+  color: var(--app-card-bg);
+  border: 1px solid var(--app-text);
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    opacity 180ms ease;
+}
+
+.glass-primary-button:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--app-shadow);
+}
+
+.glass-secondary-button {
+  background: var(--app-accent-soft);
+  color: var(--app-text);
+  border: 1px solid var(--app-border);
+}
+
+/* EMPTY STATES */
+.glass-empty,
+.glass-loading,
+.glass-error {
+  color: var(--app-text-secondary);
+}
+
+.glass-empty h3,
+.glass-loading h2,
+.glass-error h2 {
+  color: var(--app-text);
+}
+
+.glass-empty p,
+.glass-error p {
+  color: var(--app-text-secondary);
+}
+
+/* MODALS */
+.glass-dialog {
+  background: var(--app-card-bg);
+  color: var(--app-text);
+  border: 1px solid var(--app-border);
+  box-shadow: var(--app-shadow);
+}
+
+.dialog-heading h2 {
+  color: var(--app-text);
+}
+
+.dialog-heading p,
+.dialog-eyebrow {
+  color: var(--app-text-secondary);
+}
+
+/* RESPONSIVE CARD SHAPE */
+@media (max-width: 640px) {
+  .glass-panel,
+  .feature-stat,
+  .records-panel {
+    border-radius: 15px;
+  }
+
+  .feature-stat > strong,
+  .feature-stat strong,
+  .stat-value,
+  .summary-value,
+  .report-stat-value {
+    font-size: 24px;
+  }
+}
+
+/* ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

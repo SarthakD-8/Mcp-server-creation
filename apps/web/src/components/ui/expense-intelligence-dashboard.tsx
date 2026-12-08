@@ -248,57 +248,86 @@ export function ExpenseIntelligenceDashboard({
             <div className="chart-container">
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart data={chartData}>
+                  
                   <defs>
                     <linearGradient id="incomeGradient" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#10b981" stopOpacity={0.28} />
-                      <stop offset="100%" stopColor="#10b981" stopOpacity={0} />
+                      <stop
+                        offset="0%"
+                        stopColor="var(--overview-income)"
+                        stopOpacity={0.3}
+                      />
+                      <stop
+                        offset="100%"
+                        stopColor="var(--overview-income)"
+                        stopOpacity={0}
+                      />
                     </linearGradient>
+                  
                     <linearGradient id="expenseGradient" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#f87171" stopOpacity={0.16} />
-                      <stop offset="100%" stopColor="#f87171" stopOpacity={0} />
+                      <stop
+                        offset="0%"
+                        stopColor="var(--overview-expense)"
+                        stopOpacity={0.24}
+                      />
+                      <stop
+                        offset="100%"
+                        stopColor="var(--overview-expense)"
+                        stopOpacity={0}
+                      />
                     </linearGradient>
                   </defs>
-                  <CartesianGrid stroke="rgba(255,255,255,0.06)" vertical={false} />
+                  
+                  <CartesianGrid
+                    stroke="var(--overview-card-border)"
+                    vertical={false}
+                  />
+                  
                   <XAxis
                     dataKey="month"
                     axisLine={false}
                     tickLine={false}
-                    tick={{ fill: "#858b98", fontSize: 11 }}
+                    tick={{ fill: "var(--overview-muted)", fontSize: 11 }}
                   />
+                  
                   <YAxis
                     width={48}
                     axisLine={false}
                     tickLine={false}
-                    tick={{ fill: "#858b98", fontSize: 10 }}
+                    tick={{ fill: "var(--overview-muted)", fontSize: 10 }}
                     tickFormatter={(value: number) =>
                       value >= 100000
                         ? `₹${(value / 100000).toFixed(1)}L`
                         : `₹${Math.round(value / 1000)}k`
                     }
                   />
+                  
                   <Tooltip
                     contentStyle={{
-                      background: "#171b22",
-                      border: "1px solid #303642",
-                      borderRadius: 10,
-                      color: "#fff",
+                      background: "var(--overview-tooltip)",
+                      border: "1px solid var(--overview-tooltip-border)",
+                      borderRadius: 12,
+                      color: "var(--overview-heading)",
+                      boxShadow: "0 8px 24px rgba(0,0,0,0.12)",
                     }}
+                    labelStyle={{ color: "var(--overview-heading)" }}
                     formatter={(value) => formatINR(Number(value) * 100)}
                   />
+                  
                   <Area
                     type="monotone"
                     dataKey="income"
                     name="Income"
-                    stroke="#10b981"
-                    strokeWidth={2}
+                    stroke="var(--overview-income)"
+                    strokeWidth={2.5}
                     fill="url(#incomeGradient)"
                   />
+                  
                   <Area
                     type="monotone"
                     dataKey="expenses"
                     name="Expenses"
-                    stroke="#f87171"
-                    strokeWidth={2}
+                    stroke="var(--overview-expense)"
+                    strokeWidth={2.5}
                     fill="url(#expenseGradient)"
                   />
                 </AreaChart>
