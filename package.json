@@ -1,0 +1,36 @@
+{
+  "name": "expense-intelligence",
+  "private": true,
+  "workspaces": [
+    "apps/web",
+    "apps/api",
+    "apps/mcp",
+    "packages/shared"
+  ],
+  "scripts": {
+    "dev:web": "npm run dev --workspace=@expense/web",
+    "dev:api": "npm run dev --workspace=@expense/api",
+    "dev:mcp": "npm run dev --workspace=@expense/mcp",
+    "build": "npm run build --workspace=@expense/web",
+    "deploy:web": "npm run build && wrangler pages deploy apps/web/dist --project-name=expense-intelligence-web",
+    "deploy:api": "npm run deploy --workspace=@expense/api",
+    "deploy:mcp": "npm run deploy --workspace=@expense/mcp",
+    "deploy:all": "npm run deploy:web && npm run deploy:api && npm run deploy:mcp"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0",
+    "wrangler": "^4.171.1"
+  },
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "allowScripts": {
+    "@cloudflare/workers-types@5.20261207.1": true,
+    "esbuild@0.28.2": true,
+    "workerd@1.20261203.1": true
+  }
+}
