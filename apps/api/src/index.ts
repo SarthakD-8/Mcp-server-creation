@@ -1,6 +1,6 @@
 import { Hono } from "hono";
 import { cors } from "hono/cors";
-
+import sqlLab from "./routes/sql-lab.routes";
 import expenses from "./routes/expenses.routes";
 import income from "./routes/income.routes";
 import categories from "./routes/categories.routes";
@@ -91,6 +91,7 @@ app.route("/api/income", income);
 app.route("/api/categories", categories);
 app.route("/api/budgets", budgets);
 app.route("/api/reports", reports);
+app.route("/api/sql-lab", sqlLab);
 
 app.notFound((c) => {
   return c.json(

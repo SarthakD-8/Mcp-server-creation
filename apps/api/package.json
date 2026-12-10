@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
+  "@expense/shared": "1.0.0",
   "scripts": {
     "dev": "wrangler dev",
     "build": "tsc --noEmit",

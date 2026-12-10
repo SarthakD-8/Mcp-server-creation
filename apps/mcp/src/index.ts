@@ -4,6 +4,9 @@ import {
 } from "@modelcontextprotocol/server";
 import { Hono } from "hono";
 import * as z from "zod/v4";
+import { registerAnalyticsTools } from "./tools/analytics.tools";
+import { registerExpenseTools } from "./tools/expense.tools";
+import { registerIncomeTools } from "./tools/income.tools";
 
 export interface Env {
   DB: D1Database;
@@ -162,7 +165,9 @@ function createServer(db: D1Database): McpServer {
       }
     },
   );
-
+  registerAnalyticsTools(server, db);
+  registerExpenseTools(server, db);
+  registerIncomeTools(server, db);
   return server;
 }
 
