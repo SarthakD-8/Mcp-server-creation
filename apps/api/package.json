@@ -2,19 +2,15 @@
 {
   "name": "@expense/api",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "@expense/shared": "1.0.0",
+  "private": true,
+  "type": "module",
   "scripts": {
     "dev": "wrangler dev",
     "build": "tsc --noEmit",
     "deploy": "wrangler deploy"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "module",
   "dependencies": {
+    "@expense/shared": "1.0.0",
     "hono": "^4.13.24",
     "zod": "^4.6.7"
   },

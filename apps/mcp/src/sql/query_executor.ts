@@ -1,6 +1,3 @@
-// import type { QueryId } from "../engine/query_registry";
-// import { QUERY_TEMPLATES } from "./query_templates";
-// import { validateQuery } from "./query_validator";
 import {
   executeApprovedSqlQuery,
   type ApprovedQueryId,

@@ -237,6 +237,18 @@ function resolvePeriod(question: string, now = new Date()) {
     };
   }
 
+  if (/\bthis\s+week\b/.test(question)) {
+    const day = today.getUTCDay();
+    const daysSinceMonday = (day + 6) % 7;
+    const monday = addDays(today, -daysSinceMonday);
+
+    return {
+      startDate: isoDate(monday),
+      endDate: isoDate(today),
+      period: "this_week",
+    };
+  }
+
   const explicitMonth = question.match(/\b(20\d{2})-(0[1-9]|1[0-2])\b/);
   if (explicitMonth) {
     const start = new Date(Date.UTC(Number(explicitMonth[1]), Number(explicitMonth[2]) - 1, 1));
