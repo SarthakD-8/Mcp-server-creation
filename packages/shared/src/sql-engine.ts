@@ -6,6 +6,8 @@ export type SqlLabQueryId =
   | "monthly_trends"
   | "budget_status";
 
+export type ApprovedQueryId = SqlLabQueryId;
+
 export interface SqlLabIntent {
   queryId: SqlLabQueryId;
   parameters: Record<string, string | number>;
@@ -411,4 +413,46 @@ export async function executeSqlLabQuery(
     currency: "INR",
     moneyUnit: "paise",
   };
+}
+
+const QUERY_EXPLANATIONS: Record<ApprovedQueryId, string> = {
+  financial_overview:
+    "Calculate total income, total expenses, and net balance.",
+  expense_list:
+    "List recorded expense transactions for the selected period.",
+  category_breakdown:
+    "Group expenses by category and rank them by total spending.",
+  income_summary:
+    "Summarize recorded income grouped by source.",
+  monthly_trends:
+    "Compare income, expenses, and net balance month by month.",
+  budget_status:
+    "Compare each category's monthly budget with recorded spending.",
+};
+
+export async function executeApprovedSqlQuery(
+  db: D1Database,
+  queryId: ApprovedQueryId,
+  parameters: Record<string, unknown>,
+  period = "custom",
+): Promise<SqlLabResult> {
+  const safeParameters: Record<string, string | number> = {};
+
+  for (const [key, value] of Object.entries(parameters)) {
+    if (
+      typeof value !== "string" &&
+      (typeof value !== "number" || !Number.isFinite(value))
+    ) {
+      throw new Error(`Invalid value for query parameter: ${key}.`);
+    }
+
+    safeParameters[key] = value;
+  }
+
+  return executeSqlLabQuery(db, {
+    queryId,
+    parameters: safeParameters,
+    period,
+    explanation: QUERY_EXPLANATIONS[queryId],
+  });
 }

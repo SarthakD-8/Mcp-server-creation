@@ -1,9 +1,13 @@
-import type { QueryId } from "../engine/query_registry";
-import { QUERY_TEMPLATES } from "./query_templates";
-import { validateQuery } from "./query_validator";
+// import type { QueryId } from "../engine/query_registry";
+// import { QUERY_TEMPLATES } from "./query_templates";
+// import { validateQuery } from "./query_validator";
+import {
+  executeApprovedSqlQuery,
+  type ApprovedQueryId,
+} from "@expense/shared";
 
-export interface QueryExecutionResult<T = Record<string, unknown>> {
-  queryId: QueryId;
+export interface QueryExecutionResult<T = Record<string, unknown>,> {
+  queryId: ApprovedQueryId;
   rowCount: number;
   rows: T[];
 }
@@ -15,47 +19,35 @@ export class QueryExecutionError extends Error {
   }
 }
 
-export async function executeApprovedQuery<T = Record<string, unknown>>(
+export async function executeApprovedQuery<
+  T = Record<string, unknown>,
+>(
   db: D1Database,
-  queryId: string,
+  queryId: ApprovedQueryId,
   parameters: Record<string, unknown>,
 ): Promise<QueryExecutionResult<T>> {
-  const validation = validateQuery(queryId, parameters);
-
-  if (!validation.valid || !validation.result) {
-    throw new QueryExecutionError(
-      validation.error ?? "Query validation failed.",
-    );
-  }
-
-  const { queryId: approvedId, sqlParameters } = validation.result;
-  const sql = QUERY_TEMPLATES[approvedId];
-
-  if (!sql) {
-    throw new QueryExecutionError("Approved SQL template was not found.");
-  }
-
   try {
-    const result = await db
-      .prepare(sql)
-      .bind(...sqlParameters)
-      .all<T>();
-
-    const rows = (result.results ?? []).slice(0, validation.result.maxRows);
+    const result = await executeApprovedSqlQuery(
+      db,
+      queryId,
+      parameters,
+    );
 
     return {
-      queryId: approvedId,
-      rowCount: rows.length,
-      rows,
+      queryId: result.queryId,
+      rowCount: result.rowCount,
+      rows: result.rows as T[],
     };
   } catch (error) {
-    console.error("Approved query execution failed:", {
-      queryId: approvedId,
+    console.error("Shared approved query execution failed:", {
+      queryId,
       error,
     });
 
     throw new QueryExecutionError(
-      "The reporting query could not be executed.",
+      error instanceof Error
+        ? error.message
+        : "The reporting query could not be executed.",
     );
   }
 }

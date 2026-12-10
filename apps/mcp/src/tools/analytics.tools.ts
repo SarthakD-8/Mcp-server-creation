@@ -1,6 +1,9 @@
 import type { McpServer } from "@modelcontextprotocol/server";
+import {
+  parseSqlLabQuestion,
+  type ApprovedQueryId,
+} from "@expense/shared";
 import * as z from "zod/v4";
-import { parseFinancialIntent } from "../engine/intent_parser";
 import { executeApprovedQuery } from "../sql/query_executor";
 
 const dateRangeSchema = z.object({
@@ -10,10 +13,14 @@ const dateRangeSchema = z.object({
 
 async function runReport(
   db: D1Database,
-  queryId: string,
+  queryId: ApprovedQueryId,
   parameters: Record<string, unknown>,
 ) {
-  const result = await executeApprovedQuery(db, queryId, parameters);
+  const result = await executeApprovedQuery(
+    db,
+    queryId,
+    parameters,
+  );
 
   return {
     content: [
@@ -42,14 +49,17 @@ export function registerAnalyticsTools(
     },
     async ({ startDate, endDate }) => {
       try {
-        return await runReport(db, "financial_overview", {
-          startDate,
-          endDate,
-        });
+        return await runReport(
+          db,
+          "financial_overview",
+          { startDate, endDate },
+        );
       } catch {
         return {
           isError: true,
-          content: [{ type: "text", text: "Could not generate overview." }],
+          content: [
+            { type: "text", text: "Could not generate overview." },
+          ],
         };
       }
     },
@@ -64,14 +74,20 @@ export function registerAnalyticsTools(
     },
     async ({ startDate, endDate }) => {
       try {
-        return await runReport(db, "monthly_trends", {
-          startDate,
-          endDate,
-        });
+        return await runReport(
+          db,
+          "monthly_trends",
+          { startDate, endDate },
+        );
       } catch {
         return {
           isError: true,
-          content: [{ type: "text", text: "Could not generate monthly trends." }],
+          content: [
+            {
+              type: "text",
+              text: "Could not generate monthly trends.",
+            },
+          ],
         };
       }
     },
@@ -88,11 +104,20 @@ export function registerAnalyticsTools(
     },
     async ({ month }) => {
       try {
-        return await runReport(db, "budget_status", { month });
+        return await runReport(
+          db,
+          "budget_status",
+          { month },
+        );
       } catch {
         return {
           isError: true,
-          content: [{ type: "text", text: "Could not retrieve budget status." }],
+          content: [
+            {
+              type: "text",
+              text: "Could not retrieve budget status.",
+            },
+          ],
         };
       }
     },
@@ -104,11 +129,11 @@ export function registerAnalyticsTools(
       description:
         "Ask a question about personal income, expenses, categories, monthly trends, or budgets. Uses approved deterministic reporting queries.",
       inputSchema: z.object({
-        question: z.string().trim().min(1).max(500),
+        question: z.string().trim().min(1, "Question cannot be empty.").max(500, "Question cannot exceed 500 characters."),
       }),
     },
     async ({ question }) => {
-      const intent = parseFinancialIntent(question);
+      const intent = parseSqlLabQuestion(question);
 
       if (!intent) {
         return {
@@ -149,7 +174,7 @@ export function registerAnalyticsTools(
                 question,
                 queryId: result.queryId,
                 period: intent.period,
-                confidence: intent.confidence,
+                explanation: intent.explanation,
                 rowCount: result.rowCount,
                 rows: result.rows,
                 currency: "INR",
