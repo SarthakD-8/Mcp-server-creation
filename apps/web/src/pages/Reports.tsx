@@ -351,7 +351,7 @@ export default function Reports() {
           <span className="stat-icon red"><ArrowUpRight size={18} /></span>
           <span className="stat-caption">Total expenses</span>
           <strong>{formatINR(totalExpenses)}</strong>
-          <small>{summary.transaction_count} recorded transactions</small>
+          <small>{summary?.transaction_count ?? 0} recorded transactions</small>
         </motion.article>
 
         <motion.article

@@ -2,7 +2,6 @@
 import {
   ArrowDownRight,
   ArrowUpRight,
-  Banknote,
   CalendarDays,
   CreditCard,
   MoreHorizontal,
@@ -11,9 +10,7 @@ import {
   AlertTriangle,
   CheckCircle2,
   TrendingUp,
-  TrendingDown,
   Receipt,
-  Search,
 } from "lucide-react";
 import {
   Area,

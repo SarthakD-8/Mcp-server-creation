@@ -1,5 +1,5 @@
 
-import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
@@ -248,7 +248,9 @@ function ExpenseDialog({
             />
           </label>
 
-          {errors && <p className="form-error">{errors}</p>}
+          {(error || errors) && (
+            <p className="form-error">{error || errors}</p>
+          )}
 
           <div className="dialog-actions">
             <button className="glass-secondary-button" type="button" onClick={onClose}>
